@@ -21,11 +21,11 @@ return new class extends Migration
                 'penthouse',
                 'commercial'
             ]);
-            $table->unsignedTinyInteger('rooms');
+            $table->unsignedTinyInteger('rooms_count');
 
-            $table->decimal('area_total', 8,2);
-            $table->decimal('area_living', 8,2)->nullable();
-            $table->decimal('area_kitchen', 8,2)->nullable();
+            $table->decimal('total_area', 8,2);
+            $table->decimal('living_area', 8,2)->nullable();
+            $table->decimal('kitchen_area', 8,2)->nullable();
 
             $table->enum('status', [
                 'available',
@@ -34,12 +34,11 @@ return new class extends Migration
                 'not_for_sale'
             ]);
 
-            $table->decimal('price_base', 12,2);
-            $table->decimal('price_discount', 12,2)->nullable();
+            $table->decimal('base_price', 12,2);
+            $table->decimal('discounted_price', 12,2)->nullable();
             $table->decimal('price_per_meter', 12,2)->nullable();
 
             $table->string('layout_image')->nullable();
-
             $table->json('features')->nullable();
 
             $table->timestamps();
