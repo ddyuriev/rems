@@ -19,6 +19,10 @@ use App\Orchid\Screens\User\UserListScreen;
 use App\Orchid\Screens\User\UserProfileScreen;
 use Illuminate\Support\Facades\Route;
 use Tabuna\Breadcrumbs\Trail;
+use App\Orchid\Screens\ComplexListScreen;
+use App\Orchid\Screens\ComplexEditScreen;
+use App\Orchid\Screens\BuildingListScreen;
+use App\Orchid\Screens\BuildingEditScreen;
 
 /*
 |--------------------------------------------------------------------------
@@ -102,3 +106,23 @@ Route::screen('/examples/charts', ExampleChartsScreen::class)->name('platform.ex
 Route::screen('/examples/cards', ExampleCardsScreen::class)->name('platform.example.cards');
 
 // Route::screen('idea', Idea::class, 'platform.screens.idea');
+
+
+Route::screen('complexes', ComplexListScreen::class)
+    ->name('platform.complex.list');
+
+Route::screen('complexes/create', ComplexEditScreen::class)
+    ->name('platform.complex.create');
+
+Route::screen('complexes/{complex}/edit', ComplexEditScreen::class)
+    ->name('platform.complex.edit');
+
+
+Route::screen('buildings', BuildingListScreen::class)
+    ->name('platform.building.list');
+
+Route::screen('buildings/create', BuildingEditScreen::class)
+    ->name('platform.building.create');
+
+Route::screen('buildings/{building}/edit', BuildingEditScreen::class)
+    ->name('platform.building.edit');

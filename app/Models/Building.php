@@ -7,12 +7,32 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Orchid\Filters\Filterable;
+use Orchid\Filters\Types\Like;
+use Orchid\Filters\Types\Where;
+use Orchid\Screen\AsSource;
 
 class Building extends Model
 {
-    use HasFactory;
+    use AsSource, HasFactory, Filterable;
 
     protected $fillable = [
+        'complex_id',
+        'name',
+        'floors_count',
+        'build_year',
+    ];
+
+    protected $allowedFilters = [
+        'id'      => Where::class,
+        'complex_id'      => Where::class,
+        'name'    => Like::class,
+        'floors_count' => Where::class,
+        'build_year'  => Where::class,
+    ];
+
+    protected $allowedSorts = [
+        'id',
         'complex_id',
         'name',
         'floors_count',

@@ -6,10 +6,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Filterable;
+use Orchid\Screen\AsSource;
+use Orchid\Filters\Types\Like;
+use Orchid\Filters\Types\Where;
 
 class Complex extends Model
 {
-    use HasFactory;
+    use AsSource, HasFactory, Filterable;
 
     protected $fillable = [
         'name',
@@ -18,5 +22,20 @@ class Complex extends Model
         'status',
         'latitude',
         'longitude',
+    ];
+
+    protected $allowedFilters = [
+        'id'      => Where::class,
+        'name'    => Like::class,
+        'address' => Like::class,
+        'status'  => Where::class,
+    ];
+
+    protected $allowedSorts = [
+        'id',
+        'name',
+        'address',
+        'status',
+        'created_at',
     ];
 }

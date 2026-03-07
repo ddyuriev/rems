@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Orchid\Screens;
+
+use App\Models\Complex;
+use Orchid\Screen\Actions\Link;
+use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Fields\Select;
+use Orchid\Screen\Screen;
+use Orchid\Screen\TD;
+use Orchid\Support\Facades\Layout;
+
+class ComplexListScreen extends Screen
+{
+    public function query(): array
+    {
+        return [
+            'complexes' => Complex::filters()
+                ->defaultSort('id')
+                ->paginate(),
+        ];
+    }
+
+    public function name(): string
+    {
+        return 'Жилые комплексы';
+    }
+
+    public function commandBar(): array
+    {
+        return [
+            Link::make('Создать')
+                ->icon('plus')
+                ->route('platform.complex.create'),
+        ];
+    }
+
+    public function layout(): array
+    {
+        return [
+            Layout::table('complexes', [
+                TD::make('id', 'ID')
+                    ->sort()
+                    ->filter(Input::make('id'))
+                    ->render(fn(Complex $complex) => Link::make((string)$complex->id)
+                        ->route('platform.complex.edit', $complex)
+                    ),
+
+                TD::make('name', 'Название')
+                    ->sort()
+                    ->filter(Input::make())
+                    ->render(fn (Complex $complex) =>
+                        Link::make($complex->name)
+                            ->route('platform.complex.edit', $complex)
+                    ),
+
+                TD::make('address', 'Адрес')
+                    ->sort()
+                    ->filter(Input::make()),
+
+                TD::make('status', 'Статус')
+                    ->sort()
+                    ->filter(
+                        Select::make()
+                            ->empty('Все статусы')
+                            ->options([
+                                'planning' => 'Планируется',
+                                'construction' => 'Строится',
+                                'completed' => 'Сдан',
+                            ])
+                    )
+                    ->render(fn (Complex $complex) => $complex->status),
+            ]),
+        ];
+    }
+}
