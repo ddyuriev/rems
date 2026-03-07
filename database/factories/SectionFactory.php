@@ -14,7 +14,7 @@ class SectionFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => 'Секция ' . $this->faker->numberBetween(1, 5),
+            'name' => 'Секция №' . $this->faker->numberBetween(1, 10),
             'floors_count' => $this->faker->numberBetween(9, 25),
         ];
     }
