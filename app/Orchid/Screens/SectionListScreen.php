@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Orchid\Screens;
 
 use App\Models\Section;
+use Orchid\Screen\Actions\Button;
+use Orchid\Screen\Actions\DropDown;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Screen;
 use Orchid\Screen\TD;
 use Orchid\Screen\Fields\Input;
 use Orchid\Support\Facades\Layout;
+use Orchid\Support\Facades\Toast;
 
 class SectionListScreen extends Screen
 {
@@ -61,7 +64,32 @@ class SectionListScreen extends Screen
                     ->sort()
                     ->filter(Input::make()),
 
+                TD::make('actions', 'Действия')
+                    ->align(TD::ALIGN_CENTER)
+                    ->render(fn (Section $section) =>
+                    DropDown::make()
+                        ->icon('bs.three-dots-vertical')
+                        ->list([
+                            Link::make('Редактировать')
+                                ->icon('bs.pencil')
+                                ->route('platform.section.edit', $section),
+
+                            Button::make('Удалить')
+                                ->icon('bs.trash3')
+                                ->confirm('Удалить секцию?')
+                                ->method('remove', [
+                                    'section' => $section->id
+                                ])
+                        ])
+                    ),
+
             ]),
         ];
+    }
+
+    public function remove(Section $section)
+    {
+        $section->delete();
+        Toast::info('Секция удалена.');
     }
 }

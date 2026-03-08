@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\Orchid\Screens;
 
 use App\Models\Complex;
+use Orchid\Screen\Actions\Button;
+use Orchid\Screen\Actions\DropDown;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\Fields\Select;
 use Orchid\Screen\Screen;
 use Orchid\Screen\TD;
 use Orchid\Support\Facades\Layout;
+use Orchid\Support\Facades\Toast;
 
 class ComplexListScreen extends Screen
 {
@@ -72,7 +75,33 @@ class ComplexListScreen extends Screen
                             ])
                     )
                     ->render(fn (Complex $complex) => $complex->status),
+
+
+                TD::make('actions', 'Действия')
+                    ->align(TD::ALIGN_CENTER)
+                    ->render(fn (Complex $complex) =>
+                    DropDown::make()
+                        ->icon('bs.three-dots-vertical')
+                        ->list([
+                            Link::make('Редактировать')
+                                ->icon('bs.pencil')
+                                ->route('platform.complex.edit', $complex),
+
+                            Button::make('Удалить')
+                                ->icon('bs.trash3')
+                                ->confirm('Удалить комплекс?')
+                                ->method('remove', [
+                                    'complex' => $complex->id
+                                ])
+                        ])
+                    ),
             ]),
         ];
+    }
+
+    public function remove(Complex $complex)
+    {
+        $complex->delete();
+        Toast::info('Комплекс удалён.');
     }
 }

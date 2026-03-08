@@ -27,6 +27,8 @@ use App\Orchid\Screens\SectionListScreen;
 use App\Orchid\Screens\SectionEditScreen;
 use App\Orchid\Screens\FloorListScreen;
 use App\Orchid\Screens\FloorEditScreen;
+use App\Orchid\Screens\PremiseListScreen;
+use App\Orchid\Screens\PremiseEditScreen;
 
 /*
 |--------------------------------------------------------------------------
@@ -114,37 +116,35 @@ Route::screen('/examples/cards', ExampleCardsScreen::class)->name('platform.exam
 
 Route::screen('complexes', ComplexListScreen::class)
     ->name('platform.complex.list');
-
 Route::screen('complexes/create', ComplexEditScreen::class)
     ->name('platform.complex.create');
-
 Route::screen('complexes/{complex}/edit', ComplexEditScreen::class)
     ->name('platform.complex.edit');
 
 Route::screen('buildings', BuildingListScreen::class)
     ->name('platform.building.list');
-
 Route::screen('buildings/create', BuildingEditScreen::class)
     ->name('platform.building.create');
-
 Route::screen('buildings/{building}/edit', BuildingEditScreen::class)
     ->name('platform.building.edit');
 
 Route::screen('sections', SectionListScreen::class)
     ->name('platform.section.list');
-
 Route::screen('sections/create', SectionEditScreen::class)
     ->name('platform.section.create');
-
 Route::screen('sections/{section}/edit', SectionEditScreen::class)
     ->name('platform.section.edit');
 
-
 Route::screen('floors', FloorListScreen::class)
     ->name('platform.floor.list');
-
 Route::screen('floors/create', FloorEditScreen::class)
     ->name('platform.floor.create');
-
 Route::screen('floors/{floor}/edit', FloorEditScreen::class)
     ->name('platform.floor.edit');
+
+Route::screen('premises', PremiseListScreen::class)
+    ->name('platform.premise.list');
+Route::screen('premises/create', PremiseEditScreen::class)
+    ->name('platform.premise.create');
+Route::screen('premises/{premise}/edit', PremiseEditScreen::class)
+    ->name('platform.premise.edit');
