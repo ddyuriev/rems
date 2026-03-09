@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Orchid\Screens;
 
 use App\Models\Section;
+use Illuminate\Support\Facades\Cache;
 use Orchid\Screen\Actions\Button;
 use Orchid\Screen\Actions\DropDown;
 use Orchid\Screen\Actions\Link;
+use Orchid\Screen\Fields\Input;
 use Orchid\Screen\Screen;
 use Orchid\Screen\TD;
-use Orchid\Screen\Fields\Input;
 use Orchid\Support\Facades\Layout;
 use Orchid\Support\Facades\Toast;
 
@@ -18,12 +19,15 @@ class SectionListScreen extends Screen
 {
     public function query(): array
     {
-        return [
-            'sections' => Section::with('building')
-                ->filters()
-                ->defaultSort('id')
-                ->paginate(),
-        ];
+        $filters = request()->all();
+        $cacheKey = 'sections_list_' . md5(json_encode($filters));
+
+        $sections = Cache::tags(['sections', 'sections_list_'])
+            ->remember($cacheKey, 3600, function () {
+                return Section::with('building')->filters()->paginate();
+            });
+
+        return ['sections' => $sections];
     }
 
     public function name(): string

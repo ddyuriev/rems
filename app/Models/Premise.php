@@ -23,11 +23,12 @@ use App\Traits\LogsModelActivity;
 use App\Observers\PremiseObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use App\Orchid\Filters\WherePremiseStatus;
+use Orchid\Metrics\Chartable;
 
 #[ObservedBy(PremiseObserver::class)]
 class Premise extends Model
 {
-    use LogsModelActivity, Attachable, AsSource, HasFactory, Filterable;
+    use Chartable, LogsModelActivity, Attachable, AsSource, HasFactory, Filterable;
 
     protected $fillable = [
         'floor_id',

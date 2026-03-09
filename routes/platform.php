@@ -31,6 +31,7 @@ use App\Orchid\Screens\User\UserListScreen;
 use App\Orchid\Screens\User\UserProfileScreen;
 use Illuminate\Support\Facades\Route;
 use Tabuna\Breadcrumbs\Trail;
+use App\Orchid\Screens\DashboardScreen;
 
 /*
 |--------------------------------------------------------------------------
@@ -156,3 +157,6 @@ Route::screen('premises/status-history', PremiseStatusHistoryScreen::class)
 
 Route::screen('premises/price-history', PremisePriceHistoryScreen::class)
     ->name('platform.premises.status-price');
+
+Route::screen('dashboard', DashboardScreen::class)
+    ->name('platform.dashboard');

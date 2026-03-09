@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Orchid\Screens;
 
 use App\Models\Building;
+use Illuminate\Support\Facades\Cache;
 use Orchid\Screen\Actions\Button;
 use Orchid\Screen\Actions\DropDown;
 use Orchid\Screen\Actions\Link;
@@ -19,12 +20,15 @@ class BuildingListScreen extends Screen
 {
     public function query(): array
     {
-        return [
-            'buildings' => Building::with('complex')
-                ->filters()
-                ->defaultSort('id')
-                ->paginate(),
-        ];
+        $filters = request()->all();
+        $cacheKey = 'buildings_list_' . md5(json_encode($filters));
+
+        $buildings = Cache::tags(['buildings', 'buildings_list_'])
+            ->remember($cacheKey, 3600, function () {
+                return Building::with('complex')->filters()->paginate();
+            });
+
+        return ['buildings' => $buildings];
     }
 
     public function name(): string

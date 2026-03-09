@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Orchid\Screens;
 
 use App\Models\Complex;
+use Illuminate\Support\Facades\Cache;
 use Orchid\Screen\Actions\Button;
 use Orchid\Screen\Actions\DropDown;
 use Orchid\Screen\Actions\Link;
@@ -19,11 +20,15 @@ class ComplexListScreen extends Screen
 {
     public function query(): array
     {
-        return [
-            'complexes' => Complex::filters()
-                ->defaultSort('id')
-                ->paginate(),
-        ];
+        $filters = request()->all();
+        $cacheKey = 'complexes_list_' . md5(json_encode($filters));
+
+        $complexes = Cache::tags(['complexes', 'complexes_list'])
+            ->remember($cacheKey, 3600, function () {
+                return Complex::filters()->paginate();
+            });
+
+        return ['complexes' => $complexes];
     }
 
     public function name(): string

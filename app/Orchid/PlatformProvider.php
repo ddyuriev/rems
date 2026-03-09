@@ -34,37 +34,38 @@ class PlatformProvider extends OrchidServiceProvider
     public function menu(): array
     {
         return [
-            Menu::make('Get Started')
-                ->icon('bs.book')
-                ->title('Navigation')
-                ->route(config('platform.index')),
+            Menu::make('Панель управления')
+                ->icon('bs.house')
+                ->route('platform.dashboard')
+                ->title('Главная')
+                ->sort(1),
 
-            Menu::make('Sample Screen')
-                ->icon('bs.collection')
-                ->route('platform.example')
-                ->badge(fn () => 6),
+            Menu::make('Комплексы')
+                ->icon('bs.buildings')
+                ->route('platform.complex.list')
+                ->title('Недвижимость')
+                ->sort(2),
 
-            Menu::make('Form Elements')
-                ->icon('bs.card-list')
-                ->route('platform.example.fields')
-                ->active('*/examples/form/*'),
+            Menu::make('Здания(корпуса)')
+                ->icon('bs.building')
+                ->route('platform.building.list')
+                ->sort(3),
 
-            Menu::make('Layouts Overview')
-                ->icon('bs.window-sidebar')
-                ->route('platform.example.layouts'),
+            Menu::make('Секции')
+                ->icon('bs.grid-3x3-gap-fill')
+                ->route('platform.section.list')
+                ->sort(4),
 
-            Menu::make('Grid System')
-                ->icon('bs.columns-gap')
-                ->route('platform.example.grid'),
+            Menu::make('Этажи')
+                ->icon('bs.layers')
+                ->route('platform.floor.list')
+                ->sort(5),
 
-            Menu::make('Charts')
-                ->icon('bs.bar-chart')
-                ->route('platform.example.charts'),
+            Menu::make('Помещения(квартиры)')
+                ->icon('bs.door-open')
+                ->route('platform.premise.list')
+                ->sort(6),
 
-            Menu::make('Cards')
-                ->icon('bs.card-text')
-                ->route('platform.example.cards')
-                ->divider(),
 
             Menu::make(__('Users'))
                 ->icon('bs.people')
