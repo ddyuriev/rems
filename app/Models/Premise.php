@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Orchid\Filters\AreaRangeFilter;
+use App\Orchid\Filters\BuildingFilter;
+use App\Orchid\Filters\ComplexFilter;
 use App\Orchid\Filters\DiscountPriceRangeFilter;
 use App\Orchid\Filters\FloorNumberRangeFilter;
+use App\Orchid\Filters\SectionFilter;
 use App\Orchid\Filters\WherePremiseNumber;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +22,7 @@ use Orchid\Attachment\Attachable;
 use App\Traits\LogsModelActivity;
 use App\Observers\PremiseObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use App\Orchid\Filters\WherePremiseStatus;
 
 #[ObservedBy(PremiseObserver::class)]
 class Premise extends Model
@@ -49,7 +53,7 @@ class Premise extends Model
         'type' => Where::class,
         'rooms_count' => Where::class,
         'total_area' => Where::class,
-        'status' => Where::class,
+        'status' => WherePremiseStatus::class,
         'base_price' => Where::class,
         'discounted_price' => Where::class,
         AreaRangeFilter::class,
@@ -57,6 +61,9 @@ class Premise extends Model
         DiscountPriceRangeFilter::class,
         FloorNumberRangeFilter::class,
         'number'=> WherePremiseNumber::class,
+        ComplexFilter::class,
+        BuildingFilter::class,
+        SectionFilter::class
     ];
 
     protected $allowedSorts = [

@@ -6,9 +6,12 @@ namespace App\Orchid\Screens;
 
 use App\Models\Premise;
 use App\Orchid\Filters\AreaRangeFilter;
+use App\Orchid\Filters\BuildingFilter;
+use App\Orchid\Filters\ComplexFilter;
 use App\Orchid\Filters\DiscountPriceRangeFilter;
 use App\Orchid\Filters\FloorNumberRangeFilter;
 use App\Orchid\Filters\PriceRangeFilter;
+use App\Orchid\Filters\SectionFilter;
 use Orchid\Screen\Actions\Button;
 use Orchid\Screen\Actions\DropDown;
 use Orchid\Screen\Actions\Link;
@@ -26,9 +29,18 @@ class PremiseListScreen extends Screen
     {
         $query = Premise::query()
             ->leftJoin('floors', 'floors.id', '=', 'premises.floor_id')
+            ->leftJoin('sections', 'sections.id', '=', 'floors.section_id')
+            ->leftJoin('buildings', function($join) {
+                $join->on('buildings.id', '=', 'sections.building_id')
+                    ->orOn('buildings.id', '=', 'floors.building_id');
+            })
+            ->leftJoin('complexes', 'complexes.id', '=', 'buildings.complex_id')
             ->select([
                 'premises.*',
-                'floors.number as floor_number'
+                'floors.number as floor_number',
+                'complexes.name as complex_name',
+                'buildings.name as building_name',
+                'sections.name as section_name'
             ])
             ->filters();
 
@@ -76,6 +88,9 @@ class PremiseListScreen extends Screen
                 PriceRangeFilter::class,
                 DiscountPriceRangeFilter::class,
                 FloorNumberRangeFilter::class,
+                ComplexFilter::class,
+                BuildingFilter::class,
+                SectionFilter::class
             ]),
 
             Layout::table('premises', [
@@ -104,6 +119,12 @@ class PremiseListScreen extends Screen
                             ])
                     )
                     ->render(fn(Premise $premise) => $premise->type),
+
+                TD::make('complex_name', 'Комплекс'),
+
+                TD::make('building_name', 'Здание'),
+
+                TD::make('section_name', 'Секция'),
 
                 TD::make('rooms_count', 'Количество комнат')
                     ->sort()
