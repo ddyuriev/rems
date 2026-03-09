@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Filterable;
+use Orchid\Screen\AsSource;
 
 class PremiseStatusHistory extends Model
 {
+    use  AsSource, Filterable;
+
     protected $fillable = [
         'premise_id',
         'old_status',

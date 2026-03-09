@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Orchid\Screens\BuildingEditScreen;
+use App\Orchid\Screens\BuildingListScreen;
+use App\Orchid\Screens\ComplexEditScreen;
+use App\Orchid\Screens\ComplexListScreen;
 use App\Orchid\Screens\Examples\ExampleActionsScreen;
 use App\Orchid\Screens\Examples\ExampleCardsScreen;
 use App\Orchid\Screens\Examples\ExampleChartsScreen;
@@ -11,24 +15,22 @@ use App\Orchid\Screens\Examples\ExampleGridScreen;
 use App\Orchid\Screens\Examples\ExampleLayoutsScreen;
 use App\Orchid\Screens\Examples\ExampleScreen;
 use App\Orchid\Screens\Examples\ExampleTextEditorsScreen;
+use App\Orchid\Screens\FloorEditScreen;
+use App\Orchid\Screens\FloorListScreen;
 use App\Orchid\Screens\PlatformScreen;
+use App\Orchid\Screens\PremiseEditScreen;
+use App\Orchid\Screens\PremiseListScreen;
+use App\Orchid\Screens\PremiseStatusHistoryScreen;
+use App\Orchid\Screens\PremisePriceHistoryScreen;
 use App\Orchid\Screens\Role\RoleEditScreen;
 use App\Orchid\Screens\Role\RoleListScreen;
+use App\Orchid\Screens\SectionEditScreen;
+use App\Orchid\Screens\SectionListScreen;
 use App\Orchid\Screens\User\UserEditScreen;
 use App\Orchid\Screens\User\UserListScreen;
 use App\Orchid\Screens\User\UserProfileScreen;
 use Illuminate\Support\Facades\Route;
 use Tabuna\Breadcrumbs\Trail;
-use App\Orchid\Screens\ComplexListScreen;
-use App\Orchid\Screens\ComplexEditScreen;
-use App\Orchid\Screens\BuildingListScreen;
-use App\Orchid\Screens\BuildingEditScreen;
-use App\Orchid\Screens\SectionListScreen;
-use App\Orchid\Screens\SectionEditScreen;
-use App\Orchid\Screens\FloorListScreen;
-use App\Orchid\Screens\FloorEditScreen;
-use App\Orchid\Screens\PremiseListScreen;
-use App\Orchid\Screens\PremiseEditScreen;
 
 /*
 |--------------------------------------------------------------------------
@@ -148,3 +150,9 @@ Route::screen('premises/create', PremiseEditScreen::class)
     ->name('platform.premise.create');
 Route::screen('premises/{premise}/edit', PremiseEditScreen::class)
     ->name('platform.premise.edit');
+
+Route::screen('premises/status-history', PremiseStatusHistoryScreen::class)
+    ->name('platform.premises.status-history');
+
+Route::screen('premises/price-history', PremisePriceHistoryScreen::class)
+    ->name('platform.premises.status-price');
