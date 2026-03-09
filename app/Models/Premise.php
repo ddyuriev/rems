@@ -17,7 +17,10 @@ use Orchid\Screen\AsSource;
 use App\Orchid\Filters\PriceRangeFilter;
 use Orchid\Attachment\Attachable;
 use App\Traits\LogsModelActivity;
+use App\Observers\PremiseObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 
+#[ObservedBy(PremiseObserver::class)]
 class Premise extends Model
 {
     use LogsModelActivity, Attachable, AsSource, HasFactory, Filterable;
@@ -72,5 +75,10 @@ class Premise extends Model
     protected function asJson($value, $flags = 0)
     {
         return json_encode($value, $flags | JSON_UNESCAPED_UNICODE);
+    }
+
+    public function statusHistory()
+    {
+        return $this->hasMany(PremiseStatusHistory::class);
     }
 }

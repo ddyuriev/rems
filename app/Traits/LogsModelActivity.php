@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Traits;
 
 use Spatie\Activitylog\Traits\LogsActivity;
@@ -11,12 +13,6 @@ trait LogsModelActivity
 
     public function getActivitylogOptions(): LogOptions
     {
-//        return LogOptions::defaults()
-//            ->logOnlyDirty()
-//            ->logFillable()
-//            ->dontSubmitEmptyLogs()
-//            ->dontLogIfAttributesChangedOnly(['updated_at']);
-
         return LogOptions::defaults()
             ->useLogName(class_basename($this))
             ->logOnlyDirty()
