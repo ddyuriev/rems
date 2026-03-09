@@ -10,10 +10,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Where;
 use Orchid\Screen\AsSource;
+use Orchid\Attachment\Attachable;
 
 class Floor extends Model
 {
-    use AsSource, HasFactory, Filterable;
+    use Attachable, AsSource, HasFactory, Filterable;
 
     protected $fillable = [
         'section_id',

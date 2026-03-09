@@ -15,10 +15,11 @@ use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Where;
 use Orchid\Screen\AsSource;
 use App\Orchid\Filters\PriceRangeFilter;
+use Orchid\Attachment\Attachable;
 
 class Premise extends Model
 {
-    use AsSource, HasFactory, Filterable;
+    use Attachable, AsSource, HasFactory, Filterable;
 
     protected $fillable = [
         'floor_id',

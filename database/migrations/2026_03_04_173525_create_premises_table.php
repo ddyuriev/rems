@@ -38,7 +38,6 @@ return new class extends Migration
             $table->decimal('discounted_price', 12,2)->nullable();
             $table->decimal('price_per_meter', 12,2)->nullable();
 
-            $table->string('layout_image')->nullable();
             $table->json('features')->nullable();
 
             $table->timestamps();

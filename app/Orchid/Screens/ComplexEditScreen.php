@@ -14,6 +14,7 @@ use Orchid\Screen\Screen;
 use Orchid\Support\Color;
 use Orchid\Support\Facades\Layout;
 use Orchid\Support\Facades\Toast;
+use Orchid\Screen\Fields\Upload;
 
 class ComplexEditScreen extends Screen
 {
@@ -22,7 +23,7 @@ class ComplexEditScreen extends Screen
     public function query(Complex $complex): iterable
     {
         return [
-            'complex' => $complex,
+            'complex' => $complex->load('attachment'),
         ];
     }
 
@@ -86,6 +87,13 @@ class ComplexEditScreen extends Screen
                     ->title('Долгота')
                     ->type('number')
                     ->step('0.000001'),
+
+                Upload::make('complex.attachment')
+                    ->title('Изображения комплекса')
+                    ->groups('complexes')
+                    ->multiple()
+                    ->maxFiles(10)
+                    ->path('complexes'),
             ]),
         ];
     }
@@ -102,6 +110,10 @@ class ComplexEditScreen extends Screen
         ]);
 
         $complex->fill($validated['complex'])->save();
+
+        $complex->attachments()->sync(
+            $request->input('complex.attachment', [])
+        );
 
         Toast::info('Комплекс сохранён.');
 

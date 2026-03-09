@@ -16,6 +16,7 @@ use Orchid\Support\Facades\Toast;
 use Orchid\Screen\Fields\Relation;
 use App\Models\Premise;
 use Orchid\Screen\Fields\Matrix;
+use Orchid\Screen\Fields\Upload;
 
 class PremiseEditScreen extends Screen
 {
@@ -35,7 +36,7 @@ class PremiseEditScreen extends Screen
         }
 
         return [
-            'premise' => $premise,
+            'premise' => $premise->load('attachment'),
         ];
     }
 
@@ -143,6 +144,20 @@ class PremiseEditScreen extends Screen
                         'value' => Input::make(),
                     ]),
 
+                Upload::make('premise.attachment')
+                    ->title('Галлерея')
+                    ->groups('premises_gallery')
+                    ->multiple()
+                    ->maxFiles(10)
+                    ->path('premises_gallery'),
+
+                Upload::make('premise.attachment')
+                    ->title('Планировка')
+                    ->groups('premises_plans')
+                    ->maxFiles(1)
+                    ->path('premises_plans'),
+
+
             ]),
         ];
     }
@@ -168,6 +183,11 @@ class PremiseEditScreen extends Screen
         }
 
         $premise->fill($validated['premise'])->save();
+
+        $premise->attachments()->sync(
+            $request->input('premise.attachment', [])
+        );
+
 
         Toast::info('Квартира сохранена.');
 

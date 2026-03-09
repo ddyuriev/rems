@@ -23,7 +23,6 @@ return new class extends Migration
                 ->cascadeOnDelete();
             $table->unsignedTinyInteger('number');
             $table->unsignedTinyInteger('apartments_count');
-            $table->string('plan_image')->nullable();
             $table->timestamps();
         });
     }

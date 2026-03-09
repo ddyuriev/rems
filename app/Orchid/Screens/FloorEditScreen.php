@@ -16,6 +16,7 @@ use Orchid\Support\Color;
 use Orchid\Support\Facades\Layout;
 use Orchid\Support\Facades\Toast;
 use Orchid\Screen\Fields\Select;
+use Orchid\Screen\Fields\Upload;
 
 class FloorEditScreen extends Screen
 {
@@ -24,7 +25,7 @@ class FloorEditScreen extends Screen
     public function query(Floor $floor): iterable
     {
         return [
-            'floor' => $floor,
+            'floor' => $floor->load('attachment'),
         ];
     }
 
@@ -74,6 +75,12 @@ class FloorEditScreen extends Screen
                     ->title('Количество квартир')
                     ->type('number')
                     ->step('1'),
+
+                Upload::make('floor.attachment')
+                    ->title('План этажа')
+                    ->groups('floors')
+                    ->maxFiles(1)
+                    ->path('floors'),
             ]),
         ];
     }
@@ -95,6 +102,10 @@ class FloorEditScreen extends Screen
         }
 
         $floor->fill($floorData)->save();
+
+        $floor->attachments()->sync(
+            $request->input('floor.attachment', [])
+        );
 
         Toast::success('Этаж успешно сохранен');
 

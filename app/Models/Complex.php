@@ -10,10 +10,11 @@ use Orchid\Filters\Filterable;
 use Orchid\Screen\AsSource;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
+use Orchid\Attachment\Attachable;
 
 class Complex extends Model
 {
-    use AsSource, HasFactory, Filterable;
+    use Attachable, AsSource, HasFactory, Filterable;
 
     protected $fillable = [
         'name',
