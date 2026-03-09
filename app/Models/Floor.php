@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\LogsModelActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Orchid\Attachment\Attachable;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Where;
 use Orchid\Screen\AsSource;
-use Orchid\Attachment\Attachable;
 
 class Floor extends Model
 {
-    use Attachable, AsSource, HasFactory, Filterable;
+    use LogsModelActivity, Attachable, AsSource, HasFactory, Filterable;
 
     protected $fillable = [
         'section_id',
@@ -24,10 +25,10 @@ class Floor extends Model
     ];
 
     protected $allowedFilters = [
-        'id'      => Where::class,
-        'section_id'      => Where::class,
-        'building_id'      => Where::class,
-        'number'    => Where::class,
+        'id' => Where::class,
+        'section_id' => Where::class,
+        'building_id' => Where::class,
+        'number' => Where::class,
         'apartments_count' => Where::class,
     ];
 

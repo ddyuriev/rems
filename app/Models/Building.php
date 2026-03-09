@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\LogsModelActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,7 +15,7 @@ use Orchid\Screen\AsSource;
 
 class Building extends Model
 {
-    use AsSource, HasFactory, Filterable;
+    use LogsModelActivity, AsSource, HasFactory, Filterable;
 
     protected $fillable = [
         'complex_id',
@@ -24,11 +25,11 @@ class Building extends Model
     ];
 
     protected $allowedFilters = [
-        'id'      => Where::class,
-        'complex_id'      => Where::class,
-        'name'    => Like::class,
+        'id' => Where::class,
+        'complex_id' => Where::class,
+        'name' => Like::class,
         'floors_count' => Where::class,
-        'build_year'  => Where::class,
+        'build_year' => Where::class,
     ];
 
     protected $allowedSorts = [

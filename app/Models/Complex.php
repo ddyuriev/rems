@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Traits\LogsModelActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Attachment\Attachable;
 use Orchid\Filters\Filterable;
-use Orchid\Screen\AsSource;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
-use Orchid\Attachment\Attachable;
+use Orchid\Screen\AsSource;
 
 class Complex extends Model
 {
-    use Attachable, AsSource, HasFactory, Filterable;
+    use LogsModelActivity, Attachable, AsSource, HasFactory, Filterable;
 
     protected $fillable = [
         'name',
@@ -26,10 +27,10 @@ class Complex extends Model
     ];
 
     protected $allowedFilters = [
-        'id'      => Where::class,
-        'name'    => Like::class,
+        'id' => Where::class,
+        'name' => Like::class,
         'address' => Like::class,
-        'status'  => Where::class,
+        'status' => Where::class,
     ];
 
     protected $allowedSorts = [
